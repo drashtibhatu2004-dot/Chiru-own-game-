@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Chirag 💌</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe0ec, #ffd1f3, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .box {
+      background: #ffffff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+      animation: floatUp 0.7s ease-out;
+    }
+    @keyframes floatUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #ff2f7b;
+    }
+    p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #444;
+    }
+    .small {
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      background: #ff2f7b;
+      color: white;
+      font-weight: 600;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    button.secondary {
+      background: #ffd4ea;
+      color: #ff2f7b;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+    button:not(:disabled):hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    button:not(:disabled):active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #ffb5d4;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .letter {
+      background: #fff0f7;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 14px;
+      white-space: pre-wrap;
+      font-size: 13px;
+      text-align: left;
+    }
+    .letter.pop-in {
+      animation: popIn 0.35s ease-out;
+    }
+    @keyframes popIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .progress {
+      font-size: 12px;
+      color: #666;
+    }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .memory-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #ffe6f6;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .memory-card.matched {
+      background: #ffb6df;
+      color: #ffffff;
+      cursor: default;
+      transform: scale(0.96);
+    }
+    .memory-card:not(.matched):active {
+      transform: scale(0.93);
+    }
+    .heart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      justify-items: center;
+    }
+    .heart-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      font-size: 24px;
+      background: #ffe4f2;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .heart-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+    }
+    .heart-btn:active {
+      transform: scale(0.95);
+    }
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .emotion-btn {
+      padding: 8px 6px;
+      font-size: 12px;
+      border-radius: 999px;
+      border: none;
+      background: #ffe6f6;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .emotion-btn.selected {
+      background: #ff2f7b;
+      color: white;
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .shake {
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="game"></div>
+
+  <script>
+    const gameEl = document.getElementById("game");
+    const totalLevels = 10;
+    let currentLevel = 0;
+
+    // 💌 10 personal letters with light emojis
+    const letters = [
+`Chirag,
+
+So this all started because I wanted to understand some process, and somehow ended up understanding you instead. I still laugh when I think about how this was never part of the plan at all. We weren’t even in the same team. Just two office people, one confused, one helpful… and now here we are. Life is funny like that, isn’t it? 😌
+
+Welcome to my chaos, by the way. This is only Level 1. 🌻`,
+
+`Chirag,
+
+One thing I love about us is how insanely goofy we are. The random nonsense talks, the unnecessary jokes, the conversations that start from work and end absolutely nowhere. With you, I don’t have to be normal. I get to be my full weird, dramatic, slightly irritating self. And somehow… you still stay. That already says a lot. 😭💕
+
+And just so you know, if we ever get into an “I love you” debate in the future… I’m calling it now — I love you more. 💌`,
+
+`Chirag,
+
+Out of all the accidental things in my life, you might be my favourite one. I just needed a buddy to help me learn. I never expected to find comfort, laughter, care, and feelings in the same place. You walked in as a process expert… and slowly became someone my heart listens to. 🫶
+
+That is dangerous, you know. 🩷`,
+
+`Chirag,
+
+Let’s be honest. I can be annoying. Emotional. Overthinking. Dramatic. Too much to handle. A proper pain in the ass sometimes. And yet… here you are. Still calm. Still patient. Still choosing to deal with my nonsense with that soft smile of yours.
+
+I hope you know how rare that is. And how much it means to me. 🥹`,
+
+`Chirag,
+
+You are genuinely one of the sweetest people I have ever met. Not in a loud, dramatic way. In the quiet, consistent, reassuring way. The way you speak. The way you listen. The way you care without making a show of it.
+
+You may never brag about it, but your kindness is your loudest quality. And I notice it. Every single time. 🤍`,
+
+`Chirag,
+
+Okay, emotional part aside… can we talk about how handsome you are?
+
+Like, sir. Excuse me. Sometimes I really sit and think, “How did I pull this?” Your smile, your expressions, your whole vibe… unfair advantage, honestly. 😏
+
+This letter is purely for simping. You will just have to deal with it. 😌🔥`,
+
+`Chirag,
+
+Your passion is one of the things I admire the most. The way you think about growth. The way you take things seriously. The way you want to do better for yourself.
+
+It inspires me more than I usually admit. I truly believe you are meant for bigger, brighter things. And I can already see the future version of you doing amazing. 🌙✨`,
+
+`Chirag,
+
+If I am allowed to make one selfish wish, it would be this: that no matter how much you grow, where life takes you, or how big your dreams get… I somehow still get to be around.
+
+Even in a small corner. Even quietly. I just want to be near the version of you that keeps becoming better. 💗`,
+
+`Chirag,
+
+I don’t know what the future exactly looks like. But I do know this: I want to be on your side. On your good days. On your tired days. On your confused days. On your proudest days.
+
+I want to clap the loudest when you win and sit silently with you when you are tired. That is all I really want. 💞
+
+And if someday you look at me and say, “I love you” with that calm confidence of yours… just remember, I already warned you — I love you more. 🥺`,
+
+`Chirag,
+
+From office buddies to this… we have come a long way already. And I don’t know where this road finally leads, but I know how I feel right now. I care about you. Deeply. Genuinely. Fully. ❤️
+
+You are sweet. You are passionate. You are ridiculously handsome. And somehow you still choose to handle a girl who is way too much half the time. That alone makes you incredibly special to me.
+
+No pressure. No big dramatic expectations. Just one simple truth from my heart: I hope you grow into everything you dream of… and I hope I get to stand beside you while you do.
+
+And in case you ever doubt it – I love you more. 💌`
+    ];
+
+    // State for specific levels
+    let memoryValues = [];
+    let memoryRevealed = [];
+    let memoryMatched = 0;
+
+    let tapTarget = 9;
+    let tapLimitMs = 5000; // tougher: 9 taps in 5 seconds
+    let tapCount = 0;
+    let tapTimerId = null;
+
+    let luckyWinningIndex = 0;
+    let luckyAttempts = 0;
+
+    let selectedEmotions = new Set();
+
+    function shakeBox() {
+      const box = document.querySelector(".box");
+      if (!box) return;
+      box.classList.remove("shake");
+      // force reflow
+      void box.offsetWidth;
+      box.classList.add("shake");
+      setTimeout(() => box.classList.remove("shake"), 400);
+    }
+
+    function showIntro() {
+      gameEl.innerHTML = `
+        <h1>Hi Chirag 👋</h1>
+        <p>This is a tiny game made by Drashtu for you.</p>
+        <p class="small">Clear all 10 levels to unlock all her letters. No skipping. No cheating. 🥹</p>
+        <div style="text-align:center;">
+          <button onclick="startGame()">Start</button>
+        </div>
+      `;
+    }
+
+    function startGame() {
+      currentLevel = 1;
+      renderLevel();
+    }
+
+    function renderLevel() {
+      const header = `
+        <div class="header">
+          <h2>Level ${currentLevel} / ${totalLevels}</h2>
+          <p class="progress">Unlock letter ${currentLevel} to move ahead 💌</p>
+        </div>
+      `;
+
+      let content = "";
+
+      switch (currentLevel) {
+        case 1:
+          content = `
+            ${header}
+            <p>Type my favourite flower 🌻</p>
+            <input id="flower-input" placeholder="e.g. sunflower" />
+            <button onclick="handleLevel1()">Unlock</button>
+          `;
+          break;
+
+        case 2:
+          content = `
+            ${header}
+            <p>Match my most used emojis 💌 🤓 💖 and one more hint 🌻</p>
+            <p class="small">Tap two cards to flip them. Match all 4 pairs to unlock the letter.</p>
+            <div id="memory-grid" class="memory-grid"></div>
+            <p id="memory-message" class="small"></p>
+          `;
+          break;
+
+        case 3:
+          content = `
+            ${header}
+            <p>Tap 9 hearts in 5 seconds ❤️</p>
+            <p id="tap-info">Taps: 0 / ${tapTarget}</p>
+            <p id="time-info">Time left: ${(tapLimitMs / 1000).toFixed(1)}s</p>
+            <button onclick="startSpeedTap()">Start</button>
+            <button id="tap-btn" onclick="tapHeart()" disabled>❤️ Tap</button>
+          `;
+          break;
+
+        case 4:
+          content = `
+            ${header}
+            <p>Before there was “us”, there was one shared sip that quietly started it all.</p>
+            <p>What was that first drink? 🍸</p>
+            <input id="drink-input" placeholder="Type the drink..." />
+            <button onclick="handleLevel4()">Submit</button>
+          `;
+          break;
+
+        case 5:
+          content = `
+            ${header}
+            <p>Green flag or red flag? 👀</p>
+            <p class="small">Choose correctly for each one.</p>
+            <div style="text-align:left; font-size:13px; margin-top:8px;">
+              <p>1. So jaana</p>
+              <button onclick="checkFlag(1, false)">Red flag</button>
+              <button onclick="checkFlag(1, true)">Green flag</button>
+
+              <p style="margin-top:10px;">2. Listening to me when I fully yapp</p>
+              <button onclick="checkFlag(2, false)">Red flag</button>
+              <button onclick="checkFlag(2, true)">Green flag</button>
+
+              <p style="margin-top:10px;">3. Rage baiting me</p>
+              <button onclick="checkFlag(3, false)">Red flag</button>
+              <button onclick="checkFlag(3, true)">Green flag</button>
+
+              <p style="margin-top:10px;">4. Loving me so much</p>
+              <button onclick="checkFlag(4, false)">Red flag</button>
+              <button onclick="checkFlag(4, true)">Green flag</button>
+
+              <p style="margin-top:10px;">5. Waist pe haath</p>
+              <button onclick="checkFlag(5, false)">Red flag</button>
+              <button onclick="checkFlag(5, true)">Green flag</button>
+            </div>
+            <p id="flag-message" class="small"></p>
+          `;
+          break;
+
+        case 6:
+          content = `
+            ${header}
+            <p>(My birth date 21 + Your birth date 28) + 5 = ?</p>
+            <input id="math-input" type="number" placeholder="Your answer" />
+            <button onclick="handleLevel6()">Submit</button>
+          `;
+          break;
+
+        case 7:
+          content = `
+            ${header}
+            <p>Type this line the right way 🧠</p>
+            <p class="small">Reversed:</p>
+            <p><strong>uuri hc eeerom uoy evol I</strong></p>
+            <input id="reverse-input" placeholder="Type the correct sentence..." />
+            <button onclick="handleLevel7()">Submit</button>
+          `;
+          break;
+
+        case 8:
+          content = `
+            ${header}
+            <p>Only 1 winning heart. You get 2 chances 🎲</p>
+            <p class="small">Pick carefully.</p>
+            <div class="heart-grid">
+              ${[0,1,2,3,4,5].map(i =>
+                `<button class="heart-btn" onclick="pickHeart(${i})">❤️</button>`
+              ).join("")}
+            </div>
+            <p id="lucky-message" class="small"></p>
+          `;
+          break;
+
+        case 9:
+          content = `
+            ${header}
+            <p>Pick the two emotions that describe me best 😭🤪</p>
+            <p class="small">Tap to select, then confirm.</p>
+            <div class="emotion-grid">
+              <button class="emotion-btn" onclick="toggleEmotion('LOVE', this)">Love</button>
+              <button class="emotion-btn" onclick="toggleEmotion('CRYING', this)">Crying</button>
+              <button class="emotion-btn" onclick="toggleEmotion('GOOFY', this)">Goofy</button>
+              <button class="emotion-btn" onclick="toggleEmotion('EGO', this)">Ego</button>
+              <button class="emotion-btn" onclick="toggleEmotion('ANGER', this)">Anger</button>
+              <button class="emotion-btn" onclick="toggleEmotion('FUN', this)">Fun</button>
+            </div>
+            <button style="margin-top:14px;" onclick="checkEmotions()">Confirm</button>
+          `;
+          break;
+
+        case 10:
+          content = `
+            ${header}
+            <p>Final lock 🔐</p>
+            <p class="small">3 steps. All or nothing.</p>
+            <p>Step 1: The name you call me</p>
+            <input id="final-1" placeholder="..." />
+            <p>Step 2: The sweet I like most</p>
+            <input id="final-2" placeholder="..." />
+            <p>Step 3: The word that describes us forever</p>
+            <input id="final-3" placeholder="..." />
+            <button onclick="handleFinal()">Unlock letter 10</button>
+          `;
+          break;
+
+        default:
+          showEnd();
+          return;
+      }
+
+      gameEl.innerHTML = content;
+
+      if (currentLevel === 2) initMemoryLevel();
+      if (currentLevel === 3) resetSpeedTap();
+      if (currentLevel === 8) initLuckyHearts();
+      if (currentLevel === 9) initEmotionLevel();
+    }
+
+    // 🔹 Level 1
+    function handleLevel1() {
+      const val = (document.getElementById("flower-input").value || "").trim().toUpperCase();
+      if (val === "SUNFLOWER") {
+        showLetter();
+      } else {
+        shakeBox();
+        alert("Wrong flower 😏 Try again.");
+      }
+    }
+
+    // 🔹 Level 2 – Memory game (4 pairs)
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function initMemoryLevel() {
+      const emojis = ["💌", "🤓", "💖", "🌻"];
+      memoryValues = shuffle([...emojis, ...emojis]); // 8 cards
+      memoryRevealed = [];
+      memoryMatched = 0;
+      const grid = document.getElementById("memory-grid");
+      grid.innerHTML = memoryValues
+        .map(
+          (_, idx) =>
+            `<button class="memory-card" id="card-${idx}" onclick="handleMemoryClick(${idx})">❔</button>`
+        )
+        .join("");
+      const msg = document.getElementById("memory-message");
+      if (msg) msg.textContent = "Match all 4 pairs to unlock the letter.";
+    }
+
+    function handleMemoryClick(index) {
+      const btn = document.getElementById(`card-${index}`);
+      if (!btn || btn.classList.contains("matched")) return;
+      if (memoryRevealed.includes(index)) return;
+      if (memoryRevealed.length === 2) return;
+
+      btn.textContent = memoryValues[index];
+      memoryRevealed.push(index);
+
+      if (memoryRevealed.length === 2) {
+        const [i1, i2] = memoryRevealed;
+        const c1 = document.getElementById(`card-${i1}`);
+        const c2 = document.getElementById(`card-${i2}`);
+        if (!c1 || !c2) return;
+
+        if (memoryValues[i1] === memoryValues[i2]) {
+          c1.classList.add("matched");
+          c2.classList.add("matched");
+          memoryMatched += 2;
+          memoryRevealed = [];
+          if (memoryMatched === memoryValues.length) {
+            const msg = document.getElementById("memory-message");
+            if (msg) msg.textContent = "All matched! Unlocking your letter 💌";
+            setTimeout(showLetter, 600);
+          }
+        } else {
+          shakeBox();
+          setTimeout(() => {
+            if (!c1.classList.contains("matched")) c1.textContent = "❔";
+            if (!c2.classList.contains("matched")) c2.textContent = "❔";
+            memoryRevealed = [];
+          }, 700);
+        }
+      }
+    }
+
+    // 🔹 Level 3 – Speed tap (9 in 5 seconds)
+    function resetSpeedTap() {
+      tapCount = 0;
+      clearInterval(tapTimerId);
+      const tapInfo = document.getElementById("tap-info");
+      const timeInfo = document.getElementById("time-info");
+      const tapBtn = document.getElementById("tap-btn");
+      if (tapInfo) tapInfo.textContent = `Taps: 0 / ${tapTarget}`;
+      if (timeInfo) timeInfo.textContent = `Time left: ${(tapLimitMs / 1000).toFixed(1)}s`;
+      if (tapBtn) tapBtn.disabled = true;
+    }
+
+    function startSpeedTap() {
+      resetSpeedTap();
+      const tapBtn = document.getElementById("tap-btn");
+      const tapInfo = document.getElementById("tap-info");
+      const timeInfo = document.getElementById("time-info");
+      if (!tapBtn || !tapInfo || !timeInfo) return;
+
+      tapBtn.disabled = false;
+      tapCount = 0;
+      const start = Date.now();
+      tapInfo.textContent = `Taps: 0 / ${tapTarget}`;
+
+      clearInterval(tapTimerId);
+      tapTimerId = setInterval(() => {
+        const elapsed = Date.now() - start;
+        const remaining = Math.max(0, tapLimitMs - elapsed);
+        timeInfo.textContent = `Time left: ${(remaining / 1000).toFixed(1)}s`;
+        if (elapsed >= tapLimitMs) {
+          clearInterval(tapTimerId);
+          tapBtn.disabled = true;
+          if (tapCount < tapTarget) {
+            shakeBox();
+            alert("Time up! Try again 🥲");
+            renderLevel();
+          }
+        }
+      }, 100);
+    }
+
+    function tapHeart() {
+      const tapInfo = document.getElementById("tap-info");
+      const tapBtn = document.getElementById("tap-btn");
+      if (!tapInfo || !tapBtn || tapBtn.disabled) return;
+      tapCount++;
+      tapInfo.textContent = `Taps: ${tapCount} / ${tapTarget}`;
+      if (tapCount >= tapTarget) {
+        clearInterval(tapTimerId);
+        tapBtn.disabled = true;
+        showLetter();
+      }
+    }
+
+    // 🔹 Level 4 – drink riddle
+    function handleLevel4() {
+      const val = (document.getElementById("drink-input").value || "").trim().toUpperCase();
+      if (val === "VODKA" || val === "US VODKA") {
+        showLetter();
+      } else {
+        shakeBox();
+        alert("Think of that first drink again 😉");
+      }
+    }
+
+    // 🔹 Level 5 – green/red flags
+    const correctFlags = {
+      1: false, // so jaana -> red
+      2: true,  // listening -> green
+      3: false, // rage baiting -> red
+      4: true,  // loving -> green
+      5: true   // waist pe haath -> green
+    };
+    const answeredFlags = {};
+
+    function checkFlag(number, chosenGreen) {
+      answeredFlags[number] = chosenGreen;
+      const msg = document.getElementById("flag-message");
+      if (!msg) return;
+
+      if (chosenGreen === correctFlags[number]) {
+        msg.textContent = "Okay, that one was right 😌";
+      } else {
+        msg.textContent = "Naaah, that wasn’t right. Try again.";
+        shakeBox();
+      }
+
+      let allCorrect = true;
+      for (let i = 1; i <= 5; i++) {
+        if (answeredFlags[i] !== correctFlags[i]) {
+          allCorrect = false;
+          break;
+        }
+      }
+      if (allCorrect) {
+        msg.textContent = "All flags identified correctly. You know me too well 💕";
+        setTimeout(showLetter, 700);
+      }
+    }
+
+    // 🔹 Level 6 – number puzzle
+    function handleLevel6() {
+      const val = (document.getElementById("math-input").value || "").trim();
+      if (val === "54") {
+        showLetter();
+      } else {
+        shakeBox();
+        alert("Math galat. Emotions sahi. Try again 😌");
+      }
+    }
+
+    // 🔹 Level 7 – reverse text
+    function handleLevel7() {
+      const val = (document.getElementById("reverse-input").value || "").trim().toUpperCase();
+      if (val === "I LOVE YOU MOREEE CHIRUU") {
+        showLetter();
+      } else {
+        shakeBox();
+        alert("Read it again properly 😏");
+      }
+    }
+
+    // 🔹 Level 8 – lucky heart
+    function initLuckyHearts() {
+      luckyWinningIndex = Math.floor(Math.random() * 6); // 0–5
+      luckyAttempts = 0;
+      const msg = document.getElementById("lucky-message");
+      if (msg) msg.textContent = "You have 2 chances only.";
+    }
+
+    function pickHeart(index) {
+      if (luckyAttempts >= 2) return;
+      luckyAttempts++;
+      if (index === luckyWinningIndex) {
+        showLetter();
+      } else {
+        if (luckyAttempts >= 2) {
+          shakeBox();
+          alert("No more chances 😈 Restarting this level.");
+          renderLevel();
+        } else {
+          const msg = document.getElementById("lucky-message");
+          if (msg) msg.textContent = "Nope. Last chance now…";
+        }
+      }
+    }
+
+    // 🔹 Level 9 – emotions
+    function initEmotionLevel() {
+      selectedEmotions = new Set();
+    }
+
+    function toggleEmotion(name, btn) {
+      if (selectedEmotions.has(name)) {
+        selectedEmotions.delete(name);
+        btn.classList.remove("selected");
+      } else {
+        selectedEmotions.add(name);
+        btn.classList.add("selected");
+      }
+    }
+
+    function checkEmotions() {
+      const correct = new Set(["CRYING", "GOOFY"]);
+      if (selectedEmotions.size !== correct.size) {
+        shakeBox();
+        alert("Not quite. Think of crying + goofy energy 😭🤪");
+        return;
+      }
+      for (const c of correct) {
+        if (!selectedEmotions.has(c)) {
+          shakeBox();
+          alert("Close, but not exactly me. Try again 💅");
+          return;
+        }
+      }
+      showLetter();
+    }
+
+    // 🔹 Level 10 – final lock
+    function handleFinal() {
+      const v1 = (document.getElementById("final-1").value || "").trim().toUpperCase();
+      const v2 = (document.getElementById("final-2").value || "").trim().toUpperCase();
+      const v3 = (document.getElementById("final-3").value || "").trim().toUpperCase();
+
+      if (v1 === "DRASHTU" && v2 === "HIM" && v3 === "ENDGAME") {
+        showLetter();
+      } else {
+        shakeBox();
+        alert("Nope. You KNOW these answers. Try again 😌");
+      }
+    }
+
+    // 💌 Show letter & move between levels
+    function showLetter() {
+      const idx = currentLevel - 1;
+      const text = letters[idx] || "";
+      gameEl.innerHTML = `
+        <h2>Letter ${currentLevel} unlocked 💌</h2>
+        <p class="small">Read this properly. No skipping.</p>
+        <div class="letter pop-in">${text}</div>
+        <div style="text-align:center;">
+          <button class="secondary" onclick="nextLevel()">Next level ➜</button>
+        </div>
+      `;
+    }
+
+    function nextLevel() {
+      currentLevel++;
+      if (currentLevel > totalLevels) {
+        showEnd();
+      } else {
+        renderLevel();
+      }
+    }
+
+    function showEnd() {
+      gameEl.innerHTML = `
+        <h2>You finished all 10 levels 🥹</h2>
+        <p>You unlocked every letter I wrote for you.</p>
+        <p class="small">In case you forgot the main point:</p>
+        <h3>I love you more. 💌</h3>
+        <button class="secondary" onclick="currentLevel = 0; showIntro();">Play again</button>
+      `;
+    }
+
+    // start on load
+    showIntro();
+  </script>
+</body>
+</html>
